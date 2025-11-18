@@ -45,15 +45,16 @@ def lambda_handler(event, context):
     else:
         openai.api_key = api_key
 
-        completion = openai.chat.completions.create(
-            model="gpt-4.1-mini",
-            messages=[
-                {"role": "system", "content": "You are a helpful assistant."},
-                {"role": "user", "content": message},
-            ],
-        )
+    completion = openai.ChatCompletion.create(
+        model="gpt-3.5-turbo",
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": message},
+        ],
+    )
 
-        assistant_reply = completion.choices[0].message.content
+    assistant_reply = completion["choices"][0]["message"]["content"]
+
 
     # Build session record for DynamoDB
     item = {

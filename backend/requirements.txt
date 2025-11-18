@@ -1,3 +1,2 @@
 boto3
-botocore
-openai
+openai==0.28.1
