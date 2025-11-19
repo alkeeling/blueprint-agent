@@ -8,7 +8,6 @@ function App() {
   const [chat, setChat] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [rawResponse, setRawResponse] = useState(null);
 
   const handleSend = async () => {
     if (!message.trim() || loading) return;
@@ -34,8 +33,6 @@ function App() {
       } catch {
         data = null;
       }
-
-      setRawResponse(data);
 
       // if backend is not ready yet, fake a reply so UI still works
       const replyText =
@@ -106,13 +103,6 @@ function App() {
             </div>
 
             {error && <div className="error-banner">{error}</div>}
-          </section>
-
-          <section className="json-panel">
-            <h2>Raw response JSON</h2>
-            <pre>
-              {rawResponse ? JSON.stringify(rawResponse, null, 2) : "No responses yet."}
-            </pre>
           </section>
         </main>
       </div>
